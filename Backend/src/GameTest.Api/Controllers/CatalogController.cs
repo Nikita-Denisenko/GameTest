@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 using GameTest.Application.Features.Catalog.Queries.GetPlayerLevels;
 using GameTest.Application.Features.Catalog.Queries.GetArenas;
 using GameTest.Application.Features.Catalog.Queries.GetCats;
+using GameTest.Application.Features.Catalog.Queries.GetCatStats;
 
 namespace GameTest.Api.Controllers
 {
@@ -72,7 +73,7 @@ namespace GameTest.Api.Controllers
 
         [HttpGet("cat-stats")]
         public async Task<IActionResult> GetCatStats(CancellationToken ct)
-            => Ok(await _mediator.Send(new GetCatsQuery(), ct));
+            => Ok(await _mediator.Send(new GetCatStatsQuery(), ct));
 
         [HttpGet]
         public async Task<IActionResult> GetCatalog(CancellationToken ct)

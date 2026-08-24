@@ -50,9 +50,11 @@ builder.Services.AddScoped<IArenaFactory, ArenaFactory>();
 builder.Services.AddScoped<ICatFactory, CatFactory>();
 builder.Services.AddScoped<IEnemyFactory, EnemyFactory>();
 builder.Services.AddScoped<IItemFactory, ItemFactory>();
+builder.Services.AddScoped<IPlayerLevelFactory, PlayerLevelFactory>();
 builder.Services.AddScoped<IPlayerProgressFactory, PlayerProgressFactory>();
 builder.Services.AddScoped<IUnitFactory, UnitFactory>();
 builder.Services.AddScoped<IWeaponFactory, WeaponFactory>();
+builder.Services.AddScoped<IWaveFactory, WaveFactory>();
 
 builder.Services.AddScoped<ArenaSeeder>();
 builder.Services.AddScoped<CatSeeder>();
@@ -64,6 +66,8 @@ builder.Services.AddScoped<UnitSeeder>();
 builder.Services.AddScoped<UnitStatSeeder>();
 builder.Services.AddScoped<WeaponSeeder>();
 builder.Services.AddScoped<WeaponStatSeeder>();
+builder.Services.AddScoped<PlayerLevelSeeder>();
+builder.Services.AddScoped<WaveSeeder>();
 builder.Services.AddScoped<DatabaseSeeder>();
 
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -92,8 +96,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
+
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtIssuer,
+
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(jwtKey))
         };
@@ -158,7 +164,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseCors("AllowAll");
-app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

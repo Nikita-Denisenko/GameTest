@@ -12,6 +12,8 @@ public class DatabaseSeeder
     private readonly UnitSeeder _unitSeeder;
     private readonly WeaponStatSeeder _weaponStatSeeder;
     private readonly WeaponSeeder _weaponSeeder;
+    private readonly PlayerLevelSeeder _playerLevelSeeder; 
+    private readonly WaveSeeder _waveSeeder;
 
     public DatabaseSeeder(
         ArenaSeeder arenaSeeder,
@@ -23,7 +25,9 @@ public class DatabaseSeeder
         UnitStatSeeder unitStatSeeder,
         UnitSeeder unitSeeder,
         WeaponStatSeeder weaponStatSeeder,
-        WeaponSeeder weaponSeeder)
+        WeaponSeeder weaponSeeder,
+        PlayerLevelSeeder playerLevelSeeder,
+        WaveSeeder waveSeeder)
     {
         _arenaSeeder = arenaSeeder;
         _catStatSeeder = catStatSeeder;
@@ -35,6 +39,8 @@ public class DatabaseSeeder
         _unitSeeder = unitSeeder;
         _weaponStatSeeder = weaponStatSeeder;
         _weaponSeeder = weaponSeeder;
+        _playerLevelSeeder = playerLevelSeeder;
+        _waveSeeder = waveSeeder;
     }
 
     public async Task SeedAsync(CancellationToken ct)
@@ -54,5 +60,9 @@ public class DatabaseSeeder
         await _catSeeder.SeedAsync(ct);
 
         await _arenaSeeder.SeedAsync(ct);
+
+        await _playerLevelSeeder.SeedAsync(ct);
+
+        await _waveSeeder.SeedAsync(ct);
     }
 }

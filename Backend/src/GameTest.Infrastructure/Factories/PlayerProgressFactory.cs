@@ -18,17 +18,14 @@ namespace GameTest.Infrastructure.Factories
             CancellationToken ct)
         {
             var units = await _context.Units
-                .AsNoTracking()
                 .Include(u => u.Properties)
                 .ToListAsync(ct);
 
             var weapons = await _context.Weapons
-                .AsNoTracking()
                 .Include(w => w.Properties)
                 .ToListAsync(ct);
 
             var items = await _context.Items
-                .AsNoTracking()
                 .ToListAsync(ct);
 
             foreach (var unit in units)

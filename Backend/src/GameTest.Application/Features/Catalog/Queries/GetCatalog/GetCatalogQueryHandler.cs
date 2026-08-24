@@ -28,54 +28,63 @@ namespace GameTest.Application.Features.Catalog.Queries.GetCatalog
             GetCatalogQuery query,
             CancellationToken ct)
         {
-            var enemiesTask = _mediator.Send(new GetEnemiesQuery(), ct);
-            var enemyStatsTask = _mediator.Send(new GetEnemyStatsQuery(), ct);
-            var itemsTask = _mediator.Send(new GetItemsQuery(), ct);
-            var unitsTask = _mediator.Send(new GetUnitsQuery(), ct);
-            var unitStatsTask = _mediator.Send(new GetUnitStatsQuery(), ct);
-            var weaponsTask = _mediator.Send(new GetWeaponsQuery(), ct);
-            var weaponStatsTask = _mediator.Send(new GetWeaponStatsQuery(), ct);
-            var wavesTask = _mediator.Send(new GetWavesQuery(), ct);
-            var playerLevelsTask = _mediator.Send(new GetPlayerLevelsQuery(), ct);
-            var arenasTask = _mediator.Send(new GetArenasQuery(), ct);
-            var catsTask = _mediator.Send(new GetCatsQuery(), ct);
-            var catStatsTask = _mediator.Send(new GetCatStatsQuery(), ct);
+            var enemies = await _mediator.Send(
+                new GetEnemiesQuery(), ct);
 
-            await Task.WhenAll(
-                enemiesTask,
-                enemyStatsTask,
-                itemsTask,
-                unitsTask,
-                unitStatsTask,
-                weaponsTask,
-                weaponStatsTask,
-                wavesTask,
-                playerLevelsTask,
-                arenasTask,
-                catsTask,
-                catStatsTask);
+            var enemyStats = await _mediator.Send(
+                new GetEnemyStatsQuery(), ct);
+
+            var items = await _mediator.Send(
+                new GetItemsQuery(), ct);
+
+            var units = await _mediator.Send(
+                new GetUnitsQuery(), ct);
+
+            var unitStats = await _mediator.Send(
+                new GetUnitStatsQuery(), ct);
+
+            var weapons = await _mediator.Send(
+                new GetWeaponsQuery(), ct);
+
+            var weaponStats = await _mediator.Send(
+                new GetWeaponStatsQuery(), ct);
+
+            var waves = await _mediator.Send(
+                new GetWavesQuery(), ct);
+
+            var playerLevels = await _mediator.Send(
+                new GetPlayerLevelsQuery(), ct);
+
+            var arenas = await _mediator.Send(
+                new GetArenasQuery(), ct);
+
+            var cats = await _mediator.Send(
+                new GetCatsQuery(), ct);
+
+            var catStats = await _mediator.Send(
+                new GetCatStatsQuery(), ct);
 
             return new CatalogReadModel
             {
-                Enemies = await enemiesTask,
-                EnemyStats = await enemyStatsTask,
+                Enemies = enemies,
+                EnemyStats = enemyStats,
 
-                Items = await itemsTask,
+                Items = items,
 
-                Units = await unitsTask,
-                UnitStats = await unitStatsTask,
+                Units = units,
+                UnitStats = unitStats,
 
-                Weapons = await weaponsTask,
-                WeaponStats = await weaponStatsTask,
+                Weapons = weapons,
+                WeaponStats = weaponStats,
 
-                Waves = await wavesTask,
+                Waves = waves,
 
-                PlayerLevels = await playerLevelsTask,
+                PlayerLevels = playerLevels,
 
-                Arenas = await arenasTask,
+                Arenas = arenas,
 
-                Cats = await catsTask,
-                CatStats = await catStatsTask
+                Cats = cats,
+                CatStats = catStats
             };
         }
     }
