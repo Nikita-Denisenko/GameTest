@@ -1,7 +1,9 @@
 using Assets.Scripts.Api;
 using Assets.Scripts.Api.Interfaces;
+using Assets.Scripts.Core.Generators;
 using Assets.Scripts.Factories;
 using Assets.Scripts.GameData;
+using Assets.Scripts.Interfaces;
 using Assets.Scripts.Network;
 using Assets.Scripts.Network.Handlers;
 using Assets.Scripts.Services;
@@ -86,6 +88,9 @@ namespace Assets.Scripts.Game
                 Lifetime.Singleton);
 
             builder.Register<CatFactory>(
+                Lifetime.Singleton);
+
+            builder.Register<IIdGenerator, IdGenerator>(
                 Lifetime.Singleton);
 
             builder.Register(
