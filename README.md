@@ -5,8 +5,11 @@
 <h2>📖 О ПРОЕКТЕ</h2>
 
 <p>Бэкенд для игры в жанре Survivor-like. Построен на <strong>Clean Architecture</strong>, <strong>DDD</strong> и <strong>CQRS + MediatR</strong>.</p>
-
 <p><strong>Стек:</strong> ASP.NET Core 9, Entity Framework Core 9, MySQL 8, JWT, FluentValidation</p>
+<img width="1280" height="651" alt="image" src="https://github.com/user-attachments/assets/faae60ef-5373-4659-80a1-a938b6815cf6" />
+<img width="1280" height="630" alt="image" src="https://github.com/user-attachments/assets/1eb0eec5-c758-4a8e-9651-124f7a6669c6" />
+
+
 
 <hr>
 
