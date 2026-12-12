@@ -15,36 +15,25 @@
 # ===========================
 # Unity (фронтенд)
 # ===========================
-**/[Ll]ibrary/
-**/[Tt]emp/
-**/[Oo]bj/
-**/[Bb]uild/
-**/[Bb]uilds/
-**/[Ll]ogs/
-**/[Uu]ser[Ss]ettings/
-**/*.unityproj
-**/*.userprefs
-**/*.pidb
-**/*.booproj
-**/*.svd
-**/*.pdb
-**/*.mdb
-**/*.opendb
-**/*.dll
-**/*.meta
-**/*.asset
-**/*.prefab
-**/*.unity
-**/*.mat
-**/*.fbx
-**/*.png
-**/*.jpg
-**/*.jpeg
-**/*.tga
-**/*.psd
-**/*.ai
-**/*.fbx
-**/*.blend
+Simulation/GameSimulation/[Ll]ibrary/
+Simulation/GameSimulation/[Tt]emp/
+Simulation/GameSimulation/[Oo]bj/
+Simulation/GameSimulation/[Bb]uild/
+Simulation/GameSimulation/[Bb]uilds/
+Simulation/GameSimulation/[Ll]ogs/
+Simulation/GameSimulation/[Uu]ser[Ss]ettings/
+Simulation/GameSimulation/*.csproj
+Simulation/GameSimulation/*.unityproj
+Simulation/GameSimulation/*.sln
+Simulation/GameSimulation/*.slnx
+Simulation/GameSimulation/*.userprefs
+Simulation/GameSimulation/*.pidb
+Simulation/GameSimulation/*.booproj
+Simulation/GameSimulation/*.svd
+Simulation/GameSimulation/*.pdb
+Simulation/GameSimulation/*.mdb
+Simulation/GameSimulation/*.opendb
+Simulation/GameSimulation/*.dll
 
 # ===========================
 # Rider / VS Code
@@ -66,4 +55,10 @@ Thumbs.db
 # Docker
 # ===========================
 docker-compose.override.yml
-.dockerignore
+Backend/.env
+# ===========================
+!Backend/src/GameTest.Api/GameTest.Api.csproj
+!Backend/src/GameTest.Application/GameTest.Application.csproj
+!Backend/src/GameTest.Domain/GameTest.Domain.csproj
+!Backend/src/GameTest.Infrastructure/GameTest.Infrastructure.csproj
+!Backend/tests/GameTest.Domain.Tests/GameTest.Domain.Tests.csproj
